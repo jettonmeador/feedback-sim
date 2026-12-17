@@ -73,7 +73,7 @@ async function play(browser, url, label) {
   await page.waitForSelector('#ending:not([hidden])');
   await page.waitForTimeout(2600);
   const ending = (await page.textContent('#ending-title')).trim();
-  const meters = (await page.textContent('#meters')).replace(/\s+/g, ' ').trim();
+  const meters = await page.$$eval('#meters .sim-meter__track', ts => ts.map(t => `${document.getElementById(t.getAttribute('aria-labelledby')).textContent} ${t.getAttribute('aria-valuenow')}`).join(', '));
   if (outDir) await page.screenshot({ path: path.join(outDir, `${label}-ending.png`) });
   await page.click('#to-debrief');
   await page.waitForSelector('#debrief:not([hidden])');
