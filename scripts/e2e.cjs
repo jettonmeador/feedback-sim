@@ -142,7 +142,52 @@ async function playTo(page, style, label, auditStates) {
     await audit(page, `${label} debrief`);
     await shot(page, `${label}-debrief`);
   }
+  // Reflection sheet: one printed page, built from this path
+  await page.evaluate(() => document.body.classList.add('is-printing-sheet'));
+  await page.emulateMedia({ media: 'print' });
+  for (const format of ['A4', 'Letter']) {
+    const pdf = await page.pdf({ format, printBackground: true });
+    const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    if (pages === 1) ok(`${label}: reflection sheet prints on 1 ${format} page`);
+    else fail(`${label}: reflection sheet prints on ${pages} ${format} pages`);
+  }
+  const sheetRows = await page.$$eval('#sheet tbody tr', r => r.length);
+  if (sheetRows !== steps) fail(`${label}: reflection sheet lists ${sheetRows} replies, expected ${steps}`);
+  if (auditStates && shotsDir) await page.screenshot({ path: path.join(shotsDir, `${label}-sheet.png`), fullPage: true });
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate(() => document.body.classList.remove('is-printing-sheet'));
   return { title, steps };
+}
+
+// From the debrief, replay from reply 2 and finish with clear replies.
+async function testReplay(page, label, firstSteps) {
+  const row = await page.$$eval('#chart-table tbody tr', r => r[1] ? r[1].textContent : '');
+  const expectTrust = Number((row.match(/(\d+) \(/) || [])[1]);
+  const buttons = await page.$$('.sim-step__replay');
+  if (buttons.length !== firstSteps) fail(`${label}: ${buttons.length} Replay buttons, expected ${firstSteps}`);
+  await buttons[1].click();
+  await page.waitForSelector('#choose:not([hidden])');
+  const trust = Number(await page.textContent('#meter-trust .sim-meter__value'));
+  const step = await page.textContent('#moment-step');
+  if (trust === expectTrust && step.includes('Moment 2')) ok(`${label}: Replay from here restores moment 2 with Trust ${trust}`);
+  else fail(`${label}: replay opened "${step}" with Trust ${trust}, expected moment 2 and ${expectTrust}`);
+  let steps = 1;
+  while (true) {
+    await (await pickStyle(page, 'clear')).click();
+    steps++;
+    await page.waitForSelector('#after:not([hidden])');
+    const end = (await page.textContent('#continue')).includes('ends');
+    await page.click('#continue');
+    if (end) break;
+    await page.waitForSelector('#choose:not([hidden])');
+  }
+  await page.waitForSelector('#ending:not([hidden])');
+  await page.click('#to-debrief');
+  await page.waitForSelector('#debrief:not([hidden])');
+  const rows = await page.$$eval('#timeline > li', l => l.length);
+  const note = await page.textContent('#replay-note');
+  if (rows === steps && /replayed/.test(note)) ok(`${label}: replayed path has ${rows} replies and the debrief says it was replayed`);
+  else fail(`${label}: replayed debrief has ${rows} replies (expected ${steps}), note "${note}"`);
 }
 
 (async () => {
@@ -166,9 +211,20 @@ async function playTo(page, style, label, auditStates) {
       const r = await playTo(page, style, `${vp.name} ${style}`, true);
       if (r.title === expect[style]) ok(`all ${style} replies end in "${r.title}" after ${r.steps} replies`);
       else fail(`all ${style} replies ended in "${r.title}", expected "${expect[style]}"`);
+      if (style === 'blunt') await testReplay(page, vp.name, r.steps);
       errors.forEach(e => fail(`console error: ${e}`));
       await page.close();
     }
+  }
+
+  // Facilitator guide
+  console.log('\nfacilitator guide');
+  for (const vp of [{ w: 1280, h: 800, name: 'desktop' }, { w: 390, h: 844, name: 'phone' }]) {
+    const page = await browser.newPage({ viewport: { width: vp.w, height: vp.h } });
+    await page.goto(base + 'facilitator.html', { waitUntil: 'networkidle' });
+    await audit(page, `facilitator ${vp.name}`);
+    await shot(page, `facilitator-${vp.name}`);
+    await page.close();
   }
 
   // Keyboard only

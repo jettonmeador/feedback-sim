@@ -13,7 +13,7 @@
   const STORE_KEY = 'tideline.halden.endings';
 
   let story = null;
-  const state = { meters: {}, sceneId: null, history: [], pending: null, ending: null };
+  const state = { meters: {}, sceneId: null, history: [], pending: null, ending: null, replayedFrom: null };
   const moodLayers = {};
 
   /* ---------- Small helpers ---------- */
@@ -41,6 +41,9 @@
     return a;
   };
   const meterKeys = () => Object.keys(story.meters);
+  // When a meter is already at 0 or 100, say so instead of showing a bare 0
+  const capped = (h, k) => h.intended && h.intended[k] !== h.deltas[k]
+    ? (h.after[k] === 0 ? 'already at 0' : 'already at 100') : '';
   const momentCount = () => story.moments.length;
 
   function test(cond) {
@@ -199,10 +202,27 @@
     state.history = [];
     state.pending = null;
     state.ending = null;
+    state.replayedFrom = null;
     buildMeters();
     drawMeters(null);
     show('play');
     goScene(story.start);
+  }
+
+  // Go back to a moment from the debrief, keeping the replies before it.
+  function replayFrom(index) {
+    const step = state.history[index];
+    if (!step) return;
+    const before = index ? state.history[index - 1].after : null;
+    meterKeys().forEach(k => { state.meters[k] = before ? before[k] : story.meters[k].start; });
+    state.history = state.history.slice(0, index);
+    state.pending = null;
+    state.ending = null;
+    state.replayedFrom = index + 1;
+    buildMeters();
+    drawMeters(null);
+    show('play');
+    goScene(step.sceneId);
   }
 
   function setCard(narration, line) {
@@ -250,15 +270,16 @@
   function choose(index) {
     const scene = story.scenes[state.sceneId];
     const choice = scene.choices[index];
-    const deltas = {};
+    const deltas = {}, intended = {};
     for (const key of meterKeys()) {
+      intended[key] = choice[key] || 0;
       const before = state.meters[key];
       state.meters[key] = clamp(before + (choice[key] || 0));
       deltas[key] = state.meters[key] - before;
     }
     state.history.push({
       sceneId: state.sceneId, moment: scene.moment, line: scene.line,
-      choice, deltas, after: { ...state.meters },
+      choice, deltas, intended, after: { ...state.meters },
       clear: scene.choices.find(c => c.style === 'clear')
     });
 
@@ -335,8 +356,16 @@
     stat(`${story.styles.clear.label} replies`, clearCount, `of ${state.history.length}`);
     stat('Endings found', found.length, `of ${Object.keys(story.endings).length}`);
 
+    const note = $('replay-note');
+    note.hidden = !state.replayedFrom;
+    note.textContent = state.replayedFrom
+      ? `You replayed this conversation from reply ${state.replayedFrom}. Replies 1 to ${state.replayedFrom - 1} are from your earlier run.`
+      : '';
+    if (state.replayedFrom === 1) note.textContent = 'You replayed this conversation from the first reply.';
+
     drawChart();
     buildTable();
+    buildSheet(end, clearCount);
     buildTimeline();
     buildEndings(found);
 
@@ -358,7 +387,7 @@
     const first = keys[0];
     let worst = null;
     state.history.forEach(h => { if (h.deltas[first] < 0 && (!worst || h.deltas[first] < worst.deltas[first])) worst = h; });
-    if (worst) text += ` The biggest drop in ${story.meters[first].label.toLowerCase()} was ${Math.abs(worst.deltas[first])} points, at ${story.moments[worst.moment - 1].toLowerCase()}, after a ${story.styles[worst.choice.style].label.toLowerCase()} reply.`;
+    if (worst) text += ` The biggest drop in ${story.meters[first].label.toLowerCase()} was ${Math.abs(worst.deltas[first])} points, at moment ${state.history.indexOf(worst) + 1} (${story.moments[worst.moment - 1]}), after a ${story.styles[worst.choice.style].label.toLowerCase()} reply.`;
     else text += ` ${story.meters[first].label} never dropped.`;
     return text;
   }
@@ -433,7 +462,7 @@
         state.history.map((h, i) => el('tr', {},
           el('th', { scope: 'row', text: `${i + 1}. ${story.moments[h.moment - 1]}` }),
           el('td', { text: story.styles[h.choice.style].label }),
-          keys.map(k => el('td', { class: 'num', text: `${h.after[k]} (${signed(h.deltas[k])})` }))))));
+          keys.map(k => el('td', { class: 'num', text: `${h.after[k]} (${capped(h, k) ? `at ${h.after[k]}` : signed(h.deltas[k])})` }))))));
     $('chart-table').textContent = '';
     $('chart-table').append(table);
     $('chart-table').hidden = true;
@@ -450,7 +479,7 @@
         meterKeys().map(k => {
           const d = h.deltas[k];
           return el('li', { class: `sim-step__effect ${d > 0 ? 'is-up' : d < 0 ? 'is-down' : 'is-flat'}` },
-            `${story.meters[k].label} ${signed(d)}`,
+            `${story.meters[k].label} ${signed(d)}${capped(h, k) ? ` (${capped(h, k)})` : ''}`,
             el('span', { class: 'sr-only', text: d > 0 ? ' (up)' : d < 0 ? ' (down)' : ' (no change)' }));
         }));
       const body = el('div', { class: 'tl-card sim-step__body' },
@@ -470,6 +499,11 @@
         h.choice.style !== 'clear' && h.clear
           ? el('p', { class: 'sim-step__alt' }, el('strong', { text: `A ${story.styles.clear.label.toLowerCase()} option` }), quote(h.clear.text))
           : null);
+      const i = state.history.indexOf(h);
+      const replay = el('button', { type: 'button', class: 'tl-btn tl-btn--sm tl-btn--secondary sim-step__replay',
+        'aria-label': `Replay from here, moment ${i + 1}: ${story.moments[h.moment - 1]}` }, 'Replay from here');
+      replay.addEventListener('click', () => replayFrom(i));
+      body.append(replay);
       list.append(el('li', { class: 'sim-step' }, body));
     });
   }
@@ -484,6 +518,55 @@
         el('span', { class: 'sim-endings__title', text: isFound ? pretty(e.title) : 'Not found yet' }),
         el('span', { class: 'sim-endings__state', text: now ? 'Reached this time' : isFound ? 'Found before' : 'Try a different approach to find it' })));
     });
+  }
+
+  /* ---------- Reflection sheet (printed only, built from this run, never saved or sent) ---------- */
+  function buildSheet(end, clearCount) {
+    const sheet = $('sheet');
+    sheet.textContent = '';
+    const keys = meterKeys();
+    const date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    const sum = h => keys.reduce((a, k) => a + h.deltas[k], 0);
+    // The two replies that cost the most, or the stings if every reply was clear
+    let review = state.history.filter(h => h.choice.style !== 'clear').sort((a, b) => sum(a) - sum(b)).slice(0, 2);
+    if (!review.length) review = state.history.filter(h => h.deltas[keys[0]] < 0).slice(0, 2);
+    const lines = n => el('div', { class: 'sim-sheet__lines' }, Array.from({ length: n }, () => el('span')));
+
+    sheet.append(...[
+      el('header', { class: 'sim-sheet__head' },
+        el('img', { src: 'assets/logo-lockup.svg', alt: 'Tideline Learning Studio', width: 105, height: 32 }),
+        el('div', {},
+          el('p', { class: 'tl-label', text: 'Reflection sheet' }),
+          el('h2', { class: 'sim-sheet__title', text: story.meta.title }))),
+      el('p', { class: 'sim-sheet__meta' }, `Name: `, el('span', { class: 'sim-sheet__blank' }), `   Date: ${date}`),
+      el('div', { class: 'sim-sheet__summary' },
+        el('p', {}, el('strong', { text: 'Ending: ' }), pretty(end.title)),
+        el('p', {}, keys.map(k => `${story.meters[k].label} ${state.meters[k]}`).join(' · ') + ` · ${story.styles.clear.label} replies: ${clearCount} of ${state.history.length}`)),
+      el('table', { class: 'sim-sheet__table' },
+        el('thead', {}, el('tr', {},
+          el('th', { text: '#' }), el('th', { text: 'Moment' }), el('th', { text: 'Your reply' }),
+          keys.map(k => el('th', { class: 'num', text: story.meters[k].label })))),
+        el('tbody', {}, state.history.map((h, i) => el('tr', {},
+          el('td', { text: i + 1 }), el('td', { text: story.moments[h.moment - 1] }),
+          el('td', { text: story.styles[h.choice.style].label }),
+          keys.map(k => el('td', { class: 'num', text: capped(h, k) ? `0 (at ${h.after[k]})` : signed(h.deltas[k]) })))))),
+      el('h3', { class: 'sim-sheet__h', text: review.length ? 'Worth a second look' : 'Your path' }),
+      review.map(h => el('div', { class: 'sim-sheet__review' },
+        el('p', {}, el('strong', { text: `${story.moments[h.moment - 1]}. ` }), `You said ${quote(h.choice.text)}`),
+        el('p', { text: pretty(h.choice.coach) }))),
+      el('h3', { class: 'sim-sheet__h', text: 'Reflect' }),
+      el('p', { class: 'sim-sheet__q', text: '1. Which moment changed the direction of the conversation? What did you notice in Marcus?' }), lines(2),
+      el('p', { class: 'sim-sheet__q', text: '2. Write the sentence you would use to name a hard issue with someone on your own team.' }), lines(2),
+      el('p', { class: 'sim-sheet__q', text: '3. One thing I will do in my next hard conversation:' }), lines(2),
+      el('p', { class: 'sim-sheet__foot', text: `${story.meta.build} · ${story.meta.kicker} · Built from your choices in this browser. Nothing was saved or sent.` })].flat());
+  }
+
+  function printSheet() {
+    document.body.classList.add('is-printing-sheet');
+    const done = () => { document.body.classList.remove('is-printing-sheet'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(done, 1000); // some browsers return from print() without firing afterprint
   }
 
   /* ---------- Room sound (Web Audio, generated, no file needed) ---------- */
@@ -546,6 +629,7 @@
     $('to-intro').addEventListener('click', showIntro);
     $('restart').addEventListener('click', showIntro);
     $('sound').addEventListener('click', onSound);
+    $('print-sheet').addEventListener('click', printSheet);
     $('table-toggle').addEventListener('click', () => {
       const open = $('table-toggle').getAttribute('aria-expanded') !== 'true';
       $('table-toggle').setAttribute('aria-expanded', String(open));

@@ -90,6 +90,7 @@
               <li>Every reply has trade-offs. Watch how he reacts.</li>
               <li>There’s no timer. At the end, you’ll see a debrief of every choice.</li>
             </ol>
+            <p class="tl-small sim-facilitator-link">Running this in a workshop? Read the <a href="facilitator.html">facilitator guide</a>.</p>
           </div>
           <button type="button" class="tl-btn tl-btn--primary sim-start" id="start" disabled>Start the conversation</button>
           <div class="tl-callout tl-callout--caution sim-error" id="load-error" role="alert" hidden>
@@ -127,6 +128,7 @@
         <span class="tl-label">Debrief</span>
         <h1 class="tl-h1" id="debrief-title"></h1>
         <p class="tl-lead" id="debrief-takeaway"></p>
+        <p class="tl-small sim-replay-note" id="replay-note" hidden></p>
       </div>
 
       <dl class="sim-stats" id="stats"></dl>
@@ -141,7 +143,7 @@
 
       <section class="sim-section" aria-labelledby="path-h">
         <h2 class="tl-h3" id="path-h">Your path, reply by reply</h2>
-        <p class="tl-body">What each reply did to Trust and Clarity, with a coaching note. Where you didn’t pick the clear and caring reply, you’ll see it underneath.</p>
+        <p class="tl-body">What each reply did to Trust and Clarity, with a coaching note. Where you didn’t pick the clear and caring reply, you’ll see it underneath. Use Replay from here to go back to any moment and try another reply.</p>
         <ol class="sim-timeline" id="timeline"></ol>
       </section>
 
@@ -150,15 +152,20 @@
         <ul class="sim-endings" id="endings"></ul>
         <div class="tl-btn-group">
           <button type="button" class="tl-btn tl-btn--primary" id="again">Play again</button>
+          <button type="button" class="tl-btn tl-btn--secondary" id="print-sheet">Print a reflection sheet</button>
           <button type="button" class="tl-btn tl-btn--quiet" id="to-intro">Back to the briefing</button>
         </div>
+        <p class="tl-small sim-print-note">The reflection sheet is one page, built from your path in this browser. Nothing is saved or sent.</p>
       </section>
     </section>
   </main>
 
   <footer class="sim-footer">
-    <p class="tl-small">Tideline Learning Studio · Build 5 · Feedback practice</p>
+    <p class="tl-small">Tideline Learning Studio · Build 5 · Feedback practice · <a href="facilitator.html">Facilitator guide</a></p>
   </footer>
+
+  <!-- Printed reflection sheet: filled in at the debrief, shown only when printing -->
+  <section class="sim-sheet" id="sheet" aria-hidden="true"></section>
 
   <!-- Screen reader announcements: Marcus's lines and meter changes -->
   <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>

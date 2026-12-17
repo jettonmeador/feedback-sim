@@ -51,7 +51,8 @@ As a rule of thumb, a clear reply leads to the `core-` version of the next momen
 ```
 
 - `style`: `vague`, `blunt` or `clear`. The learner never sees this during play. The debrief shows it as Vague, Blunt or Clear and caring. Replies are shuffled every time, so order doesn't matter.
-- `trust`, `clarity`: how much each meter moves. Meters run from 0 to 100.
+- `trust`, `clarity`: how much each meter moves. Meters run from 0 to 100. A clear reply can cost Trust (a negative number) where naming a hard fact stings. Say so in its coaching note.
+- Length gives replies away. `npm run story` fails if the clear reply is much longer than the others, or if one style is the longest or shortest in most scenes. Write some clear replies short and plain, some vague ones warm and long, and some blunt ones reasonable-sounding.
 - `next`: the next scene id, or `"END"` to finish and pick an ending. It can also depend on the meters:
 
 ```json
@@ -63,13 +64,17 @@ As a rule of thumb, a clear reply leads to the `core-` version of the next momen
 
 The first rule that matches wins. Conditions are `trustBelow`, `trustAtLeast`, `clarityBelow` and `clarityAtLeast`, and you can combine them in one `if`. `"goto": "ending:plan"` jumps straight to an ending.
 
+## Balance
+
+`npm run story` also prints a balance report: where a perfect run finishes, how much a single blunt or vague reply costs, and which endings each number of clear replies tends to reach. A perfect run shouldn't hit 100, and one mistake should still show at the end. Check the report after changing any numbers.
+
 ## Endings
 
 `endingRules` decides the ending when a path reaches `"END"`, top rule first:
 
 ```json
 { "if": { "trustBelow": 35 }, "ending": "breakdown" },
-{ "if": { "trustAtLeast": 65, "clarityAtLeast": 65 }, "ending": "plan" },
+{ "if": { "trustAtLeast": 60, "clarityAtLeast": 65 }, "ending": "plan" },
 { "ending": "stall" }
 ```
 

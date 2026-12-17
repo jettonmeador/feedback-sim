@@ -4,6 +4,10 @@
 
 A branching conversation for first-time team leads. You sit down with Marcus, a proud, talented senior designer who's stretched thin and has missed two deadlines on a client launch. You pick 1 of 3 replies at each of 8 moments. Marcus reacts, and two meters (Trust and Clarity) move. There are 3 endings: a plan you both own, a polite stall, or Marcus shutting down. The debrief replays your path with a chart, what each reply did and a coaching note for every choice.
 
+From the debrief, learners can **replay from any moment** to try another reply without starting over, and **print a one-page reflection sheet** built from their own path. The sheet is generated in the browser; nothing is saved or sent. The only thing the site remembers is which endings that browser has found.
+
+For workshops, see the [facilitator guide](facilitator.html): a 60-minute running order, discussion questions and what to watch for.
+
 It's a static site with no build step and no dependencies at runtime.
 
 ## Run it locally
@@ -30,16 +34,18 @@ Everything learners read is in `story.json`. See [STORY-GUIDE.md](STORY-GUIDE.md
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page: briefing, conversation, ending and debrief |
+| `index.html` | The page: briefing, conversation, ending, debrief and printable reflection sheet |
+| `facilitator.html` | Facilitator guide for running it in a workshop |
 | `app.js` | The engine. Reads `story.json`, runs the meters, endings, debrief and room sound |
 | `story.json` | The whole script: 22 scenes, 66 replies, 3 endings |
+| `STORY-GUIDE.md` | How to edit the script, and how the balance check works |
 | `sim.css` | Page styles, built only from the brand tokens |
 | `tokens.css`, `components.css`, `CLAUDE.md` | Copied unchanged from the Tideline brand kit |
 | `assets/room.png`, `assets/marcus-*.png` | Web-ready art (see below) |
 | `assets/source/` | The original illustrations |
 | `tools/prepare_art.py` | Rebuilds the web art from the originals |
-| `scripts/story-check.cjs` | Checks the script and plays every path |
-| `scripts/e2e.cjs` | Plays all 3 endings on desktop and phone and checks contrast, axe, keyboard, screen reader announcements and reduced motion |
+| `scripts/story-check.cjs` | Checks the script, flags replies whose length gives them away, plays every path and prints the meter balance |
+| `scripts/e2e.cjs` | Plays all 3 endings on desktop and phone and checks contrast, axe, keyboard, screen reader announcements, reduced motion, Replay from here, the one-page reflection sheet and the facilitator guide |
 | `scripts/check.cjs` | The brand kit's check (one change: it also accepts http URLs) |
 
 ## Art

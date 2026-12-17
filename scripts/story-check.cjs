@@ -79,6 +79,7 @@ const lengths = {};
 const seen = new Set();
 const examples = {};
 let total = 0;
+const allPaths = [];
 function walk(id, state, depth, trail) {
   if (depth > 30) { fail(`a path loops: ${trail.join(' > ')}`); return; }
   seen.add(id);
@@ -94,6 +95,7 @@ function walk(id, state, depth, trail) {
     else if (to && to.startsWith('ending:')) ending = to.slice(7);
     if (ending) {
       total++; counts[ending] = (counts[ending] || 0) + 1;
+      allPaths.push({ trail: t, state: next, ending });
       lengths[t.length] = (lengths[t.length] || 0) + 1;
       if (!examples[ending]) examples[ending] = { trail: t, state: next };
       return;
@@ -108,10 +110,63 @@ if (scenes[story.start]) {
 }
 Object.keys(scenes).forEach(id => { if (!seen.has(id)) fail(`scene "${id}" can't be reached`); });
 
+// Reply lengths: the clear reply mustn't give itself away by being the longest.
+const lenByStyle = { vague: [], blunt: [], clear: [] };
+let clearLongest = 0;
+for (const [id, sc] of Object.entries(scenes)) {
+  const L = {}; (sc.choices || []).forEach(c => { L[c.style] = (c.text || '').length; lenByStyle[c.style] && lenByStyle[c.style].push(L[c.style]); });
+  const others = Object.entries(L).filter(([k]) => k !== 'clear').map(([, v]) => v);
+  const maxOther = Math.max(...others);
+  if (L.clear > maxOther) clearLongest++;
+  if (L.clear > maxOther * 1.2) fail(`${id}: the clear reply is the longest by a wide margin (${L.clear} characters against ${maxOther}). Trim it or lengthen another reply.`);
+}
+const sceneCount = Object.keys(scenes).length;
+// No style should be reliably the longest or the shortest, or learners can pick by length.
+const longest = {}, shortest = {};
+for (const sc of Object.values(scenes)) {
+  const r = (sc.choices || []).slice().sort((a, b) => (b.text || '').length - (a.text || '').length);
+  if (!r.length) continue;
+  longest[r[0].style] = (longest[r[0].style] || 0) + 1;
+  shortest[r[r.length - 1].style] = (shortest[r[r.length - 1].style] || 0) + 1;
+}
+for (const [st, n] of Object.entries(longest)) if (n > sceneCount * 0.6) fail(`the ${st} reply is the longest in ${n} of ${sceneCount} scenes, so length gives it away.`);
+for (const [st, n] of Object.entries(shortest)) if (n > sceneCount * 0.6) fail(`the ${st} reply is the shortest in ${n} of ${sceneCount} scenes, so length gives it away.`);
+if (clearLongest > sceneCount / 2) fail(`the clear reply is the longest in ${clearLongest} of ${sceneCount} scenes. Keep it to half or fewer.`);
+const avg = a => Math.round(a.reduce((x, y) => x + y, 0) / (a.length || 1));
+
 console.log(`${Object.keys(scenes).length} scenes, ${total} possible paths`);
 endings.forEach(e => console.log(`  ${e.padEnd(10)} ${String(counts[e]).padStart(5)} paths  (${(100 * counts[e] / total).toFixed(1)}%)`));
 console.log('  decisions per path: ' + Object.entries(lengths).map(([k, v]) => `${k}: ${v}`).join(', '));
 endings.forEach(e => { if (!counts[e]) fail(`no path reaches the "${e}" ending`); });
+console.log(`\nReply lengths: clear is the longest in ${clearLongest} of ${sceneCount} scenes. Longest: ${Object.entries(longest).map(([k, v]) => `${k} ${v}`).join(', ')}. Shortest: ${Object.entries(shortest).map(([k, v]) => `${k} ${v}`).join(', ')}. Average characters: vague ${avg(lenByStyle.vague)}, blunt ${avg(lenByStyle.blunt)}, clear ${avg(lenByStyle.clear)}.`);
+
+// Meter balance: a perfect run shouldn't max out, and one mistake should still show.
+const fmt = st => meters.map(m => `${story.meters[m].label} ${st[m]}`).join(', ');
+const styleCount = (p, st) => p.trail.filter(x => x.endsWith(':' + st)).length;
+const allClear = allPaths.find(p => p.trail.every(x => x.endsWith(':clear')));
+if (allClear) {
+  console.log(`Meter balance:\n  every reply clear: ${fmt(allClear.state)} (${allClear.ending})`);
+  meters.forEach(m => { if (allClear.state[m] >= 100) fail(`an all-clear run maxes out ${m}. Lower the gains so a top score stays rare.`); });
+  ['blunt', 'vague'].forEach(st => {
+    const one = allPaths.filter(p => styleCount(p, st) === 1 && styleCount(p, 'clear') === p.trail.length - 1);
+    if (!one.length) return;
+    const best = one.reduce((a, b) => (a.state[meters[0]] + a.state[meters[1]] >= b.state[meters[0]] + b.state[meters[1]] ? a : b));
+    const worst = one.reduce((a, b) => (a.state[meters[0]] + a.state[meters[1]] <= b.state[meters[0]] + b.state[meters[1]] ? a : b));
+    const ends = [...new Set(one.map(p => p.ending))].join(', ');
+    console.log(`  one ${st} reply, rest clear: best ${fmt(best.state)}, worst ${fmt(worst.state)} (endings: ${ends})`);
+    const gap = meters.reduce((g, m) => g + allClear.state[m] - best.state[m], 0);
+    if (gap < 8) fail(`one ${st} reply can finish within ${gap} points of a perfect run. A mistake should still show at the end.`);
+  });
+  const top = allPaths.filter(p => meters.every(m => p.state[m] >= 90)).length;
+  console.log(`  paths ending with every meter at 90 or more: ${top} of ${total}`);
+  const byClear = {};
+  allPaths.forEach(p => { const k = styleCount(p, 'clear'); byClear[k] = byClear[k] || {}; byClear[k][p.ending] = (byClear[k][p.ending] || 0) + 1; });
+  console.log('  share of paths reaching each ending, by number of clear replies:');
+  Object.keys(byClear).sort((a, b) => a - b).forEach(k => {
+    const row = byClear[k], n = Object.values(row).reduce((x, y) => x + y, 0);
+    console.log(`    ${String(k).padStart(2)} clear: ` + endings.map(e => `${e} ${Math.round(100 * (row[e] || 0) / n)}%`).join(', '));
+  });
+}
 if (problems.length) {
   console.log(`\n${problems.length} problem(s):`);
   [...new Set(problems)].forEach(p => console.log('  FAIL ' + p));

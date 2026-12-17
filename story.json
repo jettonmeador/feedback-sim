@@ -1,6 +1,5 @@
 {
   "_readme": "The whole script lives here. Edit lines, moods and numbers freely; the page reads this file on load. See STORY-GUIDE.md for the format. Run `npm run story` after editing to check every link and see where each path ends.",
-
   "meta": {
     "title": "The Halden conversation",
     "kicker": "Feedback practice",
@@ -9,13 +8,20 @@
     "summary": "Marcus is one of the best designers on your team. He also missed two deadlines on the Halden launch. You've booked 20 minutes to talk about it.",
     "goal": "Leave with a specific plan you both agree on, and with Marcus still on your side."
   },
-
   "briefing": [
-    { "label": "You", "text": "Team lead for six weeks. Before that, a designer on this team for three years." },
-    { "label": "Marcus", "text": "Senior graphic designer, nine years at the studio. He trained half the team, including you for a while. He's been covering Priya's accounts since she went on leave a month ago." },
-    { "label": "What happened", "text": "The Halden social assets were due Monday and arrived Wednesday. The revised banners were due last Thursday and arrived Tuesday morning, the day of the client's email send. Neither delay was flagged ahead of time." }
+    {
+      "label": "You",
+      "text": "Team lead for six weeks. Before that, a designer on this team for three years."
+    },
+    {
+      "label": "Marcus",
+      "text": "Senior graphic designer, nine years at the studio. He trained half the team, including you for a while. He's been covering Priya's accounts since she went on leave a month ago."
+    },
+    {
+      "label": "What happened",
+      "text": "The Halden social assets were due Monday and arrived Wednesday. The revised banners were due last Thursday and arrived Tuesday morning, the day of the client's email launch. Neither delay was flagged ahead of time."
+    }
   ],
-
   "meters": {
     "trust": {
       "label": "Trust",
@@ -28,46 +34,88 @@
       "description": "How well Marcus understands what happened, why it matters and what needs to change."
     }
   },
-
   "characterName": "Marcus",
-
   "art": {
     "room": "assets/room.png",
     "roomAlt": "An empty meeting room with a small table, a teal chair and afternoon light through the window.",
     "moods": {
-      "neutral":    { "src": "assets/marcus-neutral.png",    "describe": "Marcus sits at the table, calm and attentive." },
-      "defensive":  { "src": "assets/marcus-defensive.png",  "describe": "Marcus leans back with his arms crossed." },
-      "frustrated": { "src": "assets/marcus-frustrated.png", "describe": "Marcus gestures with an open palm, frustrated." },
-      "thoughtful": { "src": "assets/marcus-thoughtful.png", "describe": "Marcus rests his chin on his hand, thinking." },
-      "relieved":   { "src": "assets/marcus-relieved.png",   "describe": "Marcus smiles, his shoulders relaxed." },
-      "surprised":  { "src": "assets/marcus-surprised.png",  "describe": "Marcus looks up, surprised." }
+      "neutral": {
+        "src": "assets/marcus-neutral.png",
+        "describe": "Marcus sits at the table, calm and attentive."
+      },
+      "defensive": {
+        "src": "assets/marcus-defensive.png",
+        "describe": "Marcus leans back with his arms crossed."
+      },
+      "frustrated": {
+        "src": "assets/marcus-frustrated.png",
+        "describe": "Marcus gestures with an open palm, frustrated."
+      },
+      "thoughtful": {
+        "src": "assets/marcus-thoughtful.png",
+        "describe": "Marcus rests his chin on his hand, thinking."
+      },
+      "relieved": {
+        "src": "assets/marcus-relieved.png",
+        "describe": "Marcus smiles, his shoulders relaxed."
+      },
+      "surprised": {
+        "src": "assets/marcus-surprised.png",
+        "describe": "Marcus looks up, surprised."
+      }
     }
   },
-
   "styles": {
-    "vague": { "label": "Vague", "summary": "Friendly, but the message gets lost." },
-    "blunt": { "label": "Blunt", "summary": "Direct, but it costs trust." },
-    "clear": { "label": "Clear and caring", "summary": "Specific and respectful at the same time." }
+    "vague": {
+      "label": "Vague",
+      "summary": "Friendly, but the message gets lost."
+    },
+    "blunt": {
+      "label": "Blunt",
+      "summary": "Direct, but it costs trust."
+    },
+    "clear": {
+      "label": "Clear and caring",
+      "summary": "Specific and respectful at the same time."
+    }
   },
-
-  "moments": ["Opening", "Naming it", "His side", "The impact", "What got in the way", "What you need", "What he needs", "Closing"],
-
+  "moments": [
+    "Opening",
+    "Naming it",
+    "His side",
+    "The impact",
+    "What got in the way",
+    "What you need",
+    "What he needs",
+    "Closing"
+  ],
   "start": "open",
-
   "earlyEnding": {
     "_note": "If Trust falls below this after any reply, Marcus shuts down and the conversation ends early.",
-    "if": { "trustBelow": 15 },
+    "if": {
+      "trustBelow": 15
+    },
     "ending": "breakdown"
   },
-
   "endingRules": [
-    { "if": { "trustBelow": 35 }, "ending": "breakdown" },
-    { "if": { "trustAtLeast": 65, "clarityAtLeast": 65 }, "ending": "plan" },
-    { "ending": "stall" }
+    {
+      "if": {
+        "trustBelow": 35
+      },
+      "ending": "breakdown"
+    },
+    {
+      "if": {
+        "trustAtLeast": 60,
+        "clarityAtLeast": 65
+      },
+      "ending": "plan"
+    },
+    {
+      "ending": "stall"
+    }
   ],
-
   "scenes": {
-
     "open": {
       "moment": 1,
       "narration": "Thursday, 4:30. The small meeting room on the third floor. Marcus comes in two minutes late, laptop under his arm.",
@@ -77,31 +125,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Yeah, nothing formal. I wanted to check in and see how everything's going for you.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "relieved", "line": "Oh, good. Honestly, I thought this was going to be about something." },
-          "coach": "Calling it a check-in feels kind, but it hides the real reason for the meeting. When the topic comes out later, it can feel like a bait and switch.",
+          "text": "No rush. Nothing formal, honestly. I wanted to check in and see how things are going for you.",
+          "trust": 3,
+          "clarity": -3,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Oh, good. Honestly, I thought this was going to be about something."
+          },
+          "coach": "Calling it a check-in felt kind, but it hid the real reason you'd booked the room. When the topic comes out later, it can feel like a bait and switch.",
           "next": "fog-name"
         },
         {
           "style": "blunt",
-          "text": "I'll get right to it. Halden was late twice, and the client noticed. We need to talk about that.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "defensive", "line": "Right. Okay. Good afternoon to you too." },
-          "coach": "Getting to the point is good. Opening with the verdict, before any context or curiosity, tells Marcus this is a trial, not a conversation.",
+          "text": "I'd rather not waste your time, so I'll be direct. Halden was late twice and the client noticed. That's what we need to talk about.",
+          "trust": -10,
+          "clarity": 6,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Right. Okay. Good afternoon to you too."
+          },
+          "coach": "Respecting his time is a good instinct, and getting to the point was right. But you led with the verdict, before any curiosity, and that told him this was a trial.",
           "next": "guard-name"
         },
         {
           "style": "clear",
-          "text": "I want to talk about Halden, and the two deadlines that slipped. I'm not here to pile on. I want to understand what happened and work out what's next together.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Yeah. I figured it might be that. Okay." },
-          "coach": "You named the topic in your first breath and said why you're there. Clear intent lowers someone's guard more than small talk does.",
+          "text": "I want to talk about the two Halden deadlines. Mostly, I want to hear what happened.",
+          "trust": 8,
+          "clarity": 11,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Yeah. I figured it might be that."
+          },
+          "coach": "Plain and short. You named the topic in your first sentence and showed you were there to listen, not to deliver a verdict.",
           "next": "core-name"
         }
       ]
     },
-
     "fog-name": {
       "moment": 2,
       "narration": "He sits back, looser now.",
@@ -111,31 +170,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "I did, it looked great. Maybe keep an eye on timing going forward, you know?",
-          "trust": 0, "clarity": 0,
-          "reaction": { "mood": "neutral", "line": "Sure. Timing's always tight with Halden." },
-          "coach": "\"Keep an eye on timing\" is so soft it barely registers. Marcus can agree without ever hearing that something went wrong.",
+          "text": "I did, and honestly it's some of the best work we've put out this year. Let's keep that energy going, and maybe keep a closer eye on timing on the next one.",
+          "trust": 3,
+          "clarity": 0,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Sure. Timing's always tight with Halden."
+          },
+          "coach": "Warm and generous, but the concern was buried at the end of a compliment. \"Keep a closer eye on timing\" is soft enough that he can agree without hearing that something went wrong.",
           "next": "fog-side"
         },
         {
           "style": "blunt",
-          "text": "They loved it once it showed up. It was late twice, Marcus. That's really why I booked this.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "surprised", "line": "Wait. So this isn't a check-in." },
-          "coach": "The facts are right, but you switched topics with a jab. After calling it a check-in, it lands as a gotcha.",
+          "text": "They loved it once it showed up. It was late twice, Marcus. That's why I booked this.",
+          "trust": -10,
+          "clarity": 6,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Wait. So this isn't a check-in."
+          },
+          "coach": "The facts were right, but you switched topics with a jab. After calling it a check-in, it landed as a gotcha.",
           "next": "guard-side"
         },
         {
           "style": "clear",
-          "text": "It's strong work, and I mean that. I also owe you a straight answer: I asked for this time to talk about the two missed deadlines. I should have said so up front.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Ah. Okay. Thanks for saying it plainly." },
-          "coach": "A good recovery. Praising specific work, then owning your fuzzy opening, shows him you'll be straight with him.",
-          "next": "core-side"
+          "text": "It was great. I should have said this first, though: I booked this to talk about the two missed deadlines.",
+          "trust": -3,
+          "clarity": 11,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Oh. Right. Okay."
+          },
+          "coach": "This cost a little trust in the moment. He had relaxed, and the real topic stung. Owning your fuzzy opening and naming the issue plainly is still the better trade: now the conversation can be about what it's really about.",
+          "next": [
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-side"
+            },
+            {
+              "goto": "guard-side"
+            }
+          ]
         }
       ]
     },
-
     "guard-name": {
       "moment": 2,
       "narration": "He folds his arms. The laptop stays closed.",
@@ -145,34 +225,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Honestly, it doesn't really matter who said what. It's more of a general feeling.",
-          "trust": -5, "clarity": -5,
-          "reaction": { "mood": "frustrated", "line": "A general feeling. That's hard to do anything with." },
-          "coach": "Dodging the source makes it sound like people are talking behind his back. Vague feedback feels less safe, not more.",
+          "text": "Honestly, it doesn't matter who said what. It's more of a general feeling.",
+          "trust": -3,
+          "clarity": -3,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "A general feeling. That's hard to do anything with."
+          },
+          "coach": "You meant to reassure him, but dodging the source made it sound like people were talking behind his back. Vague feedback feels less safe, not more.",
           "next": "fog-side"
         },
         {
           "style": "blunt",
-          "text": "Does it matter? The work was late. That's the part I need you to focus on.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "It matters to me if people are talking about me instead of to me." },
-          "coach": "His question was fair. Brushing it off tells him the process isn't open to him, so he'll defend instead of reflect.",
+          "text": "That's a fair question, but it's not the point. The work was late, and that's what I need us to focus on.",
+          "trust": -8,
+          "clarity": 5,
+          "reaction": {
+            "mood": "defensive",
+            "line": "It matters to me if people are talking about me instead of to me."
+          },
+          "coach": "It sounded measured, but it brushed off a fair question. If the process isn't open to him, he'll defend instead of reflect.",
           "next": "guard-side"
         },
         {
           "style": "clear",
-          "text": "Fair question. Jo had to call the client to move their email send. I saw both dates slip myself, and I wanted to hear your side before anyone draws conclusions.",
-          "trust": 10, "clarity": 10,
-          "reaction": { "mood": "thoughtful", "line": "Okay. That's fair. I didn't know Jo had to call them." },
-          "coach": "Answering his question directly, with facts and a reason, turns suspicion into a real conversation.",
+          "text": "Jo had to call the client to move their email launch. I'd like to hear your side.",
+          "trust": 8,
+          "clarity": 10,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Okay. I didn't know Jo had to call them."
+          },
+          "coach": "You answered his question with a fact and an invitation. Short and straight turns suspicion into a real conversation.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-side" },
-            { "goto": "guard-side" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-side"
+            },
+            {
+              "goto": "guard-side"
+            }
           ]
         }
       ]
     },
-
     "core-name": {
       "moment": 2,
       "narration": "He opens his laptop, then closes it again.",
@@ -182,31 +280,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Totally, and that's what matters most in the end. The timing stuff is minor.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "relieved", "line": "Good. That's how I saw it too." },
-          "coach": "Agreeing to keep the peace erases the issue you came to raise. He'll leave thinking the deadlines were a footnote.",
+          "text": "Totally, and I want to be really clear that nobody's questioning the quality. You set the bar for this team. The timing stuff is minor next to that, honestly.",
+          "trust": 3,
+          "clarity": -6,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Good. That's how I saw it too."
+          },
+          "coach": "Praise is easy to give here, and it's true. But calling the timing minor erased the issue you came to raise. He'll leave thinking the deadlines were a footnote.",
           "next": "fog-side"
         },
         {
           "style": "blunt",
-          "text": "The quality isn't the issue. A late asset is a late asset, however good it looks.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "frustrated", "line": "That's a bit reductive. Quality is the whole job." },
-          "coach": "True, but it dismisses what he's proud of. You can hold the line on deadlines without making the work feel worthless.",
+          "text": "It did land. But a late asset is a late asset, however good it looks.",
+          "trust": -8,
+          "clarity": 6,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "That's a bit reductive. Quality is the whole job."
+          },
+          "coach": "True, but it dismissed what he's proud of. You can hold the line on deadlines without making the work feel worthless.",
           "next": "guard-side"
         },
         {
           "style": "clear",
-          "text": "It did land, and your work is a big reason the client trusts us. Both things are true: it was great, and it was late in a way that cost the client a day. I want to talk about the second part.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Yeah. Fair. Both things are true." },
-          "coach": "Holding both facts at once, credit and concern, keeps his pride intact while keeping the focus on the deadlines.",
+          "text": "It did. It was also late, and the client lost a day. That's the part I want to talk about.",
+          "trust": -3,
+          "clarity": 12,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Lost a day? Okay."
+          },
+          "coach": "Naming the cost stung, and you can see it in the Trust meter. That's normal: a hard fact often lands as a small hit before it becomes useful. You kept credit and concern side by side, which is what lets him recover.",
           "next": "core-side"
         }
       ]
     },
-
     "fog-side": {
       "moment": 3,
       "narration": "Marcus checks the time on his phone.",
@@ -216,34 +325,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Yeah, I can imagine. Everyone's stretched right now. Hang in there.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "neutral", "line": "Yep. We'll get through it." },
-          "coach": "Sympathy without curiosity closes the door he just opened. \"It's handled\" was a signal worth following.",
+          "text": "Yeah, I can imagine. Hang in there. It'll ease up once Priya's back.",
+          "trust": 4,
+          "clarity": -3,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Yep. We'll get through it."
+          },
+          "coach": "Sympathy without curiosity closed the door he had just opened. \"It's handled\" was a signal worth following.",
           "next": "fog-impact"
         },
         {
           "style": "blunt",
-          "text": "Everyone's covering for someone. That's not a reason to miss deadlines.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "frustrated", "line": "I didn't say it was a reason. I said it's been a lot." },
-          "coach": "He hadn't made an excuse yet. Shutting down the context early means you'll never hear what really happened.",
+          "text": "I get that. But everyone's covering for someone right now, and deadlines still have to be met.",
+          "trust": -10,
+          "clarity": 4,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "I didn't say it was a reason. I said it's been a lot."
+          },
+          "coach": "It sounded even-handed, but he hadn't made an excuse yet. Shutting down the context early means you'll never hear what really happened.",
           "next": "guard-impact"
         },
         {
           "style": "clear",
-          "text": "Two accounts is a lot. Can you walk me through what happened with the Halden dates? I think it's connected, and I'd like to understand it.",
-          "trust": 5, "clarity": 10,
-          "reaction": { "mood": "thoughtful", "line": "Yeah. It probably is connected." },
-          "coach": "You picked up his signal and steered it toward the specific issue. Curiosity and focus together.",
+          "text": "Is it handled? Walk me through the Halden dates.",
+          "trust": 6,
+          "clarity": 10,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Honestly? Probably not."
+          },
+          "coach": "A short question with real curiosity. You picked up his signal and steered it straight to the specific issue.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-impact" },
-            { "goto": "guard-impact" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-impact"
+            },
+            {
+              "goto": "guard-impact"
+            }
           ]
         }
       ]
     },
-
     "guard-side": {
       "moment": 3,
       "narration": "He leans forward, palm up.",
@@ -253,34 +380,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "That's fair, that's really fair. Let's not make this a big thing, then.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "neutral", "line": "Okay. Fine by me." },
-          "coach": "Backing off as soon as he pushes back teaches you both that the issue is negotiable. The deadline problem disappears.",
+          "text": "That's fair. Let's not make this a big thing, then.",
+          "trust": 4,
+          "clarity": -8,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Okay. Fine by me."
+          },
+          "coach": "Backing off as soon as he pushed back taught you both that the issue was negotiable, and the deadline problem disappeared.",
           "next": "fog-impact"
         },
         {
           "style": "blunt",
-          "text": "I hear that, but you could have told someone. That's on you.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Sure. Everything's on me. Got it." },
-          "coach": "There's a real point here: he didn't flag it. But leading with blame right after he shared the pressure makes him dig in.",
+          "text": "I understand it's been heavy. Still, you could have told someone before the dates slipped, and that part's on you.",
+          "trust": -8,
+          "clarity": 5,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Sure. Everything's on me. Got it."
+          },
+          "coach": "Accurate and calmly put, but it landed right after he shared the pressure. Blame first makes people dig in, even when the blame is fair.",
           "next": "guard-impact"
         },
         {
           "style": "clear",
-          "text": "You're right that nobody asked, and that's on me as much as anyone. I'd like to understand how it played out on Halden, and then talk about how we stop it happening again.",
-          "trust": 10, "clarity": 10,
-          "reaction": { "mood": "thoughtful", "line": "Okay. I appreciate that." },
-          "coach": "Owning your part, without taking all of it, gives him room to own his. It's the fastest way down from defensive.",
+          "text": "You're right. Nobody asked, and that's partly on me. How did it play out on Halden?",
+          "trust": 8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Okay. I appreciate that."
+          },
+          "coach": "You owned your part without taking all of it, which gave him room to own his. It's the fastest way down from defensive.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-impact" },
-            { "goto": "guard-impact" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-impact"
+            },
+            {
+              "goto": "guard-impact"
+            }
           ]
         }
       ]
     },
-
     "core-side": {
       "moment": 3,
       "narration": "He exhales and looks at the table.",
@@ -290,31 +435,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Oh, that's rough. Okay, so it sounds like it was mostly a workload thing.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "relieved", "line": "Yeah, exactly. It's a workload thing." },
-          "coach": "Summing it up as \"a workload thing\" hands him an exit. Workload is part of it, but not flagging the risk is the part he controls.",
+          "text": "Oh, that's rough. Honestly, anyone would have struggled with that much on their plate. It sounds like it was mostly a workload thing, and that's not on you.",
+          "trust": 4,
+          "clarity": -5,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Yeah, exactly. It's a workload thing."
+          },
+          "coach": "Kind, but summing it up as \"a workload thing\" handed him an exit. Workload is part of it, but not flagging the risk is the part he controls.",
           "next": "fog-impact"
         },
         {
           "style": "blunt",
           "text": "Weekends aren't a plan. You should have raised it the moment you knew.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "defensive", "line": "I know weekends aren't a plan. I was trying not to dump it on anyone." },
-          "coach": "Correct, and he already half knows it. Said as a scold, it shames an instinct that was trying to protect the team, instead of redirecting it.",
+          "trust": -10,
+          "clarity": 8,
+          "reaction": {
+            "mood": "defensive",
+            "line": "I know weekends aren't a plan. I was trying not to dump it on anyone."
+          },
+          "coach": "Correct, and he already half knew it. Said as a scold, it shamed an instinct that had been trying to protect the team, instead of redirecting it.",
           "next": "guard-impact"
         },
         {
           "style": "clear",
-          "text": "That's a lot to carry, and it sounds like you were trying to shield everyone from it. What made it feel like you couldn't raise it?",
-          "trust": 10, "clarity": 5,
-          "reaction": { "mood": "thoughtful", "line": "I don't know. I've never missed a deadline here. I didn't want to start." },
-          "coach": "You named his good intention, then asked about the choice he made. That opens up the real cause instead of the surface one.",
+          "text": "What made it hard to raise?",
+          "trust": 8,
+          "clarity": 6,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "I don't know. I've never missed a deadline here. I didn't want to start."
+          },
+          "coach": "A short, open question about the choice he made. It went past the surface cause, workload, to the real one.",
           "next": "core-impact"
         }
       ]
     },
-
     "fog-impact": {
       "moment": 4,
       "narration": "A pause. He looks ready to stand up.",
@@ -324,34 +480,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Yeah, we're good. Thanks for being open about it.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "relieved", "line": "Of course. Anytime." },
-          "coach": "Ending on \"we're good\" when nothing has been said about the deadlines means you'll have this conversation again, later and harder.",
+          "text": "Yeah, we're good. Thanks for being so open about everything. I know it's been a hard month. Go on, I won't keep you.",
+          "trust": 3,
+          "clarity": -3,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Of course. Anytime."
+          },
+          "coach": "Ending on \"we're good\" before anything had been said about the deadlines means you'll have this conversation again, later and harder.",
           "next": "fog-cause"
         },
         {
           "style": "blunt",
           "text": "Not really. Two missed deadlines on a client launch is a big deal, and I don't think you're taking it seriously.",
-          "trust": -15, "clarity": 10,
-          "reaction": { "mood": "surprised", "line": "Whoa. Where's this coming from? Ten minutes ago it was fine." },
-          "coach": "The concern is valid, but after sounding relaxed, a sudden \"not really\" feels like an ambush. Tone whiplash hurts trust.",
+          "trust": -12,
+          "clarity": 6,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Whoa. Where's this coming from? Ten minutes ago it was fine."
+          },
+          "coach": "The concern was valid, but after sounding relaxed, a sudden \"not really\" felt like an ambush. Tone whiplash hurts trust.",
           "next": "guard-cause"
         },
         {
           "style": "clear",
-          "text": "Almost. Before you go, I want to be specific, because I've been too soft so far. The banners came in the day of the client's email send. They pushed their launch a day, and Jo had to make that call. That's what I need us to fix.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Oh. I didn't know it pushed their launch." },
-          "coach": "Specific impact, who was affected and how, is what makes feedback real. Owning that you'd been soft keeps it fair.",
+          "text": "Not quite. The banners came in the day of the client's email launch. They pushed it back a day, and Jo had to make that call.",
+          "trust": -4,
+          "clarity": 12,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Oh. I didn't know it pushed their launch."
+          },
+          "coach": "That stung: Trust dipped because the news was uncomfortable, not because you were unkind. Specific impact, who was affected and how, is what makes feedback real, and it's worth the short-term cost.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-cause" },
-            { "goto": "guard-cause" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-cause"
+            },
+            {
+              "goto": "guard-cause"
+            }
           ]
         }
       ]
     },
-
     "guard-impact": {
       "moment": 4,
       "narration": "Arms crossed again. He's listening, but braced.",
@@ -362,33 +536,51 @@
         {
           "style": "vague",
           "text": "No, nothing like that. It's more about how it looks, I guess.",
-          "trust": 0, "clarity": -5,
-          "reaction": { "mood": "neutral", "line": "How it looks. Okay." },
+          "trust": 0,
+          "clarity": -4,
+          "reaction": {
+            "mood": "neutral",
+            "line": "How it looks. Okay."
+          },
           "coach": "\"How it looks\" sounds like office politics, not impact. Without a concrete consequence, he has nothing to fix.",
           "next": "fog-cause"
         },
         {
           "style": "blunt",
           "text": "The damage is that Jo had to apologize to the client for us. That's not a good look for a senior designer.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Wow. Okay." },
-          "coach": "Making it about his seniority turns impact into a personal judgment. Describe the effect on people, not his rank.",
+          "trust": -12,
+          "clarity": 5,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Wow. Okay."
+          },
+          "coach": "Making it about his seniority turned impact into a personal judgment. Describe the effect on people, not his rank.",
           "next": "guard-cause"
         },
         {
           "style": "clear",
-          "text": "The banners arrived the day of the client's email send, so they pushed their launch a day and Jo had to make that call. It's fixable, but it's real, and it's why I want us to change how we handle risk.",
-          "trust": 10, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "I didn't know they pushed the launch. That's not great." },
-          "coach": "Concrete, calm and focused on what's next. You described the effect without exaggerating it, which makes it hard to argue with.",
+          "text": "The client pushed their email launch a day, and Jo had to make the call. It's fixable, but it's real.",
+          "trust": 4,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "I didn't know they pushed the launch. That's not great."
+          },
+          "coach": "Concrete and calm. You described the effect without exaggerating it, which makes it hard to argue with.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-cause" },
-            { "goto": "guard-cause" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-cause"
+            },
+            {
+              "goto": "guard-cause"
+            }
           ]
         }
       ]
     },
-
     "core-impact": {
       "moment": 4,
       "narration": "He's quiet for a moment.",
@@ -398,31 +590,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "I wouldn't worry too much. These things happen on every launch.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "relieved", "line": "Okay. Good. I was worried I'd really messed it up." },
-          "coach": "Reassurance feels kind, but it isn't true here. He asked a direct question; shielding him from the answer takes away his chance to fix it.",
+          "text": "Honestly, I wouldn't lose sleep over it. These things happen on every launch, and the client's still happy with the work. I'd rather you focus on Arden.",
+          "trust": 3,
+          "clarity": -6,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Okay. Good. I was worried I'd really messed it up."
+          },
+          "coach": "Reassurance feels kind, but it wasn't true here. He asked a direct question, and shielding him from the answer took away his chance to fix it.",
           "next": "fog-cause"
         },
         {
           "style": "blunt",
           "text": "Yes, it was a big deal. Jo was embarrassed and the client was annoyed.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "frustrated", "line": "Then why am I hearing about it from you, a week later?" },
+          "trust": -10,
+          "clarity": 5,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "Then why is this the first I'm hearing of it?"
+          },
           "coach": "Honest, but loaded words like \"embarrassed\" and \"annoyed\" describe feelings he can't check. Facts give him something to act on.",
           "next": "guard-cause"
         },
         {
           "style": "clear",
-          "text": "It had a real effect. The client pushed their email launch a day, and Jo had to make that call. It's recoverable, and I'd rather you hear it from me than find out later.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "surprised", "line": "They pushed the launch? I had no idea." },
-          "coach": "You answered his question with the specific impact and no drama added. That's the information he needs to take ownership.",
+          "text": "Yes. The client pushed their email launch a day, and Jo had to make that call.",
+          "trust": -4,
+          "clarity": 12,
+          "reaction": {
+            "mood": "surprised",
+            "line": "They pushed the launch? That stings."
+          },
+          "coach": "Trust dipped here, and that's expected. A straight answer to a direct question can hurt in the moment. The specific impact, without drama, is what he needs to take ownership.",
           "next": "core-cause"
         }
       ]
     },
-
     "fog-cause": {
       "moment": 5,
       "narration": "He's halfway to standing, laptop in hand.",
@@ -432,34 +635,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Perfect. That's all I'm asking.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "relieved", "line": "Great. Thanks for being cool about it." },
+          "text": "Perfect, honestly, that's all I'm asking. You've always pulled through for this team, and I know Arden's in good hands. Let's keep the momentum going.",
+          "trust": 4,
+          "clarity": -4,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Great. Thanks for being cool about it."
+          },
           "coach": "Speed wasn't the problem. Not raising the risk was. Accepting a fix for the wrong thing sets up a repeat.",
           "next": "fog-ask"
         },
         {
           "style": "blunt",
           "text": "\"I'm on it\" is what you said before Halden, too.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "That's a cheap shot." },
-          "coach": "Throwing his words back at him scores a point and loses the room. Sarcasm reads as contempt, even when it's accurate.",
+          "trust": -12,
+          "clarity": 4,
+          "reaction": {
+            "mood": "defensive",
+            "line": "That's a cheap shot."
+          },
+          "coach": "Throwing his words back at him scored a point and lost the room. Sarcasm reads as contempt, even when it's accurate.",
           "next": "guard-ask"
         },
         {
           "style": "clear",
-          "text": "I don't think speed was the problem. You're one of the fastest people here. I think the issue is that nobody knew it was slipping until it had slipped. Can we sit with that for five more minutes?",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Yeah. Okay. Five minutes." },
-          "coach": "You named the real problem, visibility rather than speed, and paid him a true compliment on the way. That's why he sat back down.",
+          "text": "I don't think speed was the problem. Nobody knew it was slipping until it had slipped. Can we take five more minutes on that?",
+          "trust": 6,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Yeah. Okay. Five minutes."
+          },
+          "coach": "You named the real problem, visibility rather than speed, and asked for a little more time instead of letting it drop. That's why he sat back down.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-ask" },
-            { "goto": "guard-ask" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-ask"
+            },
+            {
+              "goto": "guard-ask"
+            }
           ]
         }
       ]
     },
-
     "guard-cause": {
       "moment": 5,
       "narration": "He rubs his forehead.",
@@ -469,34 +690,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Nobody thinks you're the problem. Let's forget the whole thing.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "neutral", "line": "Okay." },
-          "coach": "Retreating to \"forget it\" trades the issue for a moment of relief. He'll remember the tension, not the lesson.",
+          "text": "Nobody thinks that. Let's put it behind us.",
+          "trust": 4,
+          "clarity": -8,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Okay."
+          },
+          "coach": "Retreating to \"put it behind us\" traded the issue for a moment of relief. He'll remember the tension, not the lesson.",
           "next": "fog-ask"
         },
         {
           "style": "blunt",
-          "text": "Nine years doesn't give you a pass. The rules are the same for everyone.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "I never asked for a pass." },
-          "coach": "He's defending his identity, not asking for special treatment. Arguing with the identity makes it the fight.",
+          "text": "Your track record matters, and I value it. But it doesn't change what happened on Halden, and the standard is the same for everyone.",
+          "trust": -8,
+          "clarity": 5,
+          "reaction": {
+            "mood": "defensive",
+            "line": "I never asked for a pass."
+          },
+          "coach": "It sounded balanced, but he was defending his identity, not asking for special treatment. \"The same for everyone\" argued with the identity, so that became the fight.",
           "next": "guard-ask"
         },
         {
           "style": "clear",
-          "text": "You're not the problem. Your track record is exactly why this stood out. What I'm curious about is why you didn't flag it this time, when you're usually so reliable.",
-          "trust": 10, "clarity": 10,
-          "reaction": { "mood": "thoughtful", "line": "Because I've never had to. I didn't want to be the guy who's behind." },
+          "text": "You're not the problem. That's why this stood out. Why didn't you flag it this time?",
+          "trust": 6,
+          "clarity": 8,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Because I've never had to. I didn't want to be the guy who's behind."
+          },
           "coach": "You separated the person from the pattern, then asked about the one choice that mattered. That respect is what got you an honest answer.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-ask" },
-            { "goto": "guard-ask" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-ask"
+            },
+            {
+              "goto": "guard-ask"
+            }
           ]
         }
       ]
     },
-
     "core-cause": {
       "moment": 5,
       "narration": "He leans back and looks out the window.",
@@ -506,31 +745,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "That makes total sense. Don't be so hard on yourself.",
-          "trust": 5, "clarity": -5,
-          "reaction": { "mood": "relieved", "line": "Thanks. I needed to hear that." },
-          "coach": "Kind, but it moves past the most useful thing he's said. His fear of looking behind is the thing to work on together.",
+          "text": "That makes total sense, and I think a lot of us feel that way. Please don't be so hard on yourself. You're human, and it was a brutal month.",
+          "trust": 4,
+          "clarity": -4,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Thanks. I needed to hear that."
+          },
+          "coach": "Kind, but it moved past the most useful thing he had said. His fear of looking behind is the thing to work on together.",
           "next": "fog-ask"
         },
         {
           "style": "blunt",
-          "text": "Well, missing the deadline is a lot worse than admitting you're behind.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "frustrated", "line": "Yeah. I'm aware of that now." },
-          "coach": "The logic is right, but it lands as \"obviously\". He just made himself vulnerable, and a lecture punishes that.",
+          "text": "I understand, but missing the deadline is a lot worse than admitting you're behind.",
+          "trust": -8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "Yeah. I'm aware of that now."
+          },
+          "coach": "The logic was right, but it landed as \"obviously\". He had just made himself vulnerable, and a lecture punishes that.",
           "next": "guard-ask"
         },
         {
           "style": "clear",
-          "text": "Thank you for saying that. For what it's worth, flagging early is what I'd expect from someone senior. It doesn't mean you can't handle it. It's how we handle it together.",
-          "trust": 10, "clarity": 10,
-          "reaction": { "mood": "relieved", "line": "Huh. I hadn't thought about it like that." },
+          "text": "Thanks for telling me. For someone senior, flagging early isn't weakness. It's part of the job.",
+          "trust": 6,
+          "clarity": 10,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Huh. I hadn't thought about it like that."
+          },
           "coach": "You thanked him for his honesty and reframed flagging risk as a senior skill. That changes what asking for help means to him.",
           "next": "core-ask"
         }
       ]
     },
-
     "fog-ask": {
       "moment": 6,
       "narration": "The conversation is winding down on its own.",
@@ -540,34 +790,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Keep doing what you're doing, and maybe give me a heads up if things get busy.",
-          "trust": 5, "clarity": 0,
-          "reaction": { "mood": "neutral", "line": "Sure, will do." },
+          "text": "Keep doing what you're doing. Maybe give me a heads up if things get busy.",
+          "trust": 3,
+          "clarity": 0,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Sure, will do."
+          },
           "coach": "\"If things get busy\" never triggers, because things are always busy. A request needs a clear signal and a clear time.",
           "next": "fog-support"
         },
         {
           "style": "blunt",
-          "text": "Yes. Don't miss another deadline.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Noted." },
-          "coach": "That's an outcome, not a behavior. He already wants to hit deadlines. What he needs is a way to act differently when he can't.",
+          "text": "Yes, one thing. I need you to hit your deadlines from here on, whatever else is on your plate. That's not negotiable.",
+          "trust": -10,
+          "clarity": 4,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Noted."
+          },
+          "coach": "Firm and clear about the outcome, but it's an outcome, not a behavior. He already wants to hit deadlines. What he needs is a way to act differently when he can't.",
           "next": "guard-support"
         },
         {
           "style": "clear",
-          "text": "One thing. If you can see a deadline is at risk, tell me at least two days out, even if you think you can still save it. I'd rather have five false alarms than one surprise.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Two days out, even if I think I can save it. Okay. I can do that." },
-          "coach": "A specific behavior, a clear trigger and the reason behind it. \"Five false alarms over one surprise\" tells him exactly what you value.",
+          "text": "If a deadline's at risk, tell me two days out, even if you think you can save it.",
+          "trust": 6,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Two days out, even if I think I can save it. Okay."
+          },
+          "coach": "One specific behavior and a clear trigger. It's easy to say yes to and easy to check.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-support" },
-            { "goto": "guard-support" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-support"
+            },
+            {
+              "goto": "guard-support"
+            }
           ]
         }
       ]
     },
-
     "guard-ask": {
       "moment": 6,
       "narration": "His jaw is set. He's waiting for the verdict.",
@@ -577,34 +845,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "I guess try to communicate more, generally?",
-          "trust": 0, "clarity": -5,
-          "reaction": { "mood": "frustrated", "line": "Communicate more. About what? To who?" },
+          "text": "Communicate more, I guess? Generally?",
+          "trust": 0,
+          "clarity": -4,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "Communicate more. About what? To who?"
+          },
           "coach": "\"Communicate more\" is the most common feedback and the least useful. He asked for clarity, so give it to him.",
           "next": "fog-support"
         },
         {
           "style": "blunt",
-          "text": "I want you to hit your deadlines, like everyone else on this team.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Fine." },
-          "coach": "Comparing him to \"everyone else\" stings, and it still doesn't tell him what to do differently.",
+          "text": "I'd like a short written update from you every Friday on where each of your projects stands.",
+          "trust": -6,
+          "clarity": 6,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "Every Friday. Like a junior."
+          },
+          "coach": "It was specific and sounded reasonable, but a standing report is a monitoring tool. For a senior person with a visibility problem, it fixes the wrong thing and signals distrust.",
           "next": "guard-support"
         },
         {
           "style": "clear",
-          "text": "Fair. Here's the ask: if a deadline is at risk, tell me two days before it's due, even if you think you'll make it. That's it. I'll take it from there with you.",
-          "trust": 10, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Two days. Okay. That's doable." },
-          "coach": "He asked for directness and you gave him one specific, doable behavior. Clarity is a form of respect.",
+          "text": "Tell me two days before a deadline if it's at risk, even if you think you'll make it.",
+          "trust": 6,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Two days. Okay. That's doable."
+          },
+          "coach": "He asked for directness, and you gave him one specific, doable behavior. Clarity is a form of respect.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-support" },
-            { "goto": "guard-support" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-support"
+            },
+            {
+              "goto": "guard-support"
+            }
           ]
         }
       ]
     },
-
     "core-ask": {
       "moment": 6,
       "narration": "He looks straight at you now.",
@@ -614,68 +900,97 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Honestly, I trust you. Do whatever you think is best.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "surprised", "line": "Oh. Okay. I kind of expected a request." },
-          "coach": "He asked for direction. Handing it back sounds like trust but feels like a shrug. Leaders make specific requests.",
+          "text": "Honestly? I trust you. Do whatever you think is best.",
+          "trust": 4,
+          "clarity": -8,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Oh. Okay. I kind of expected a request."
+          },
+          "coach": "He asked for direction. Handing it back sounded like trust but felt like a shrug. Leaders make specific requests.",
           "next": "fog-support"
         },
         {
           "style": "blunt",
-          "text": "Send me a status update every morning on everything you're working on.",
-          "trust": -10, "clarity": 10,
-          "reaction": { "mood": "frustrated", "line": "Every morning? I've been doing this for nine years." },
-          "coach": "It's specific, but it's surveillance. Micromanaging a senior person over a visibility problem fixes the wrong thing and costs a lot of trust.",
+          "text": "Send me a quick status update every morning on what you're working on. It'll help me stay on top of things.",
+          "trust": -10,
+          "clarity": 8,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "Every morning? I've been doing this for nine years."
+          },
+          "coach": "Specific and politely framed, but it was surveillance. Micromanaging a senior person over a visibility problem fixes the wrong thing and costs a lot of trust.",
           "next": "guard-support"
         },
         {
           "style": "clear",
-          "text": "One thing: if you can see a deadline is at risk, tell me two days out, even if you think you can still save it. A two-line message is enough. I'd rather have five false alarms than one surprise.",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Two days out, even if I think I can save it. Yeah. I can do that." },
+          "text": "If a deadline's at risk, tell me two days out, even if you think you can save it. Two lines is enough.",
+          "trust": 6,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Two days out, even if I think I can save it. Yeah. I can do that."
+          },
           "coach": "One behavior, a clear trigger and a low bar for doing it. It's easy to say yes to and easy to check.",
           "next": "core-support"
         }
       ]
     },
-
     "fog-support": {
       "moment": 7,
       "narration": "He tucks the laptop under his arm.",
       "mood": "neutral",
-      "line": "Arden's still due Friday, though. Same as before.",
+      "line": "Arden's still due next Friday, though. Same as before.",
       "prompt": "What do you say?",
       "choices": [
         {
           "style": "vague",
           "text": "Right. I'm sure you'll make it work. You always do.",
-          "trust": 0, "clarity": -5,
-          "reaction": { "mood": "neutral", "line": "Yeah. I'll make it work." },
+          "trust": 0,
+          "clarity": -3,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Yeah. I'll make it work."
+          },
           "coach": "\"You always do\" is the pressure that caused Halden. Praising his heroics rewards the exact habit you need to change.",
           "next": "fog-close"
         },
         {
           "style": "blunt",
-          "text": "Then Arden had better be on time.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Understood." },
+          "text": "Then Arden needs to be on time. I'm counting on you for that one.",
+          "trust": -12,
+          "clarity": 4,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Understood."
+          },
           "coach": "A warning with no help attached. He now has the same workload and more pressure, which is how deadlines slip.",
           "next": "guard-close"
         },
         {
           "style": "clear",
-          "text": "Let's look at that now. Is Friday realistic with everything else on your plate? If not, I'll talk to Jo tomorrow about moving something.",
-          "trust": 10, "clarity": 10,
-          "reaction": { "mood": "surprised", "line": "Wait, you'd do that? Honestly, Friday's tight." },
+          "text": "Is next Friday realistic with everything else? If not, I'll talk to Jo.",
+          "trust": 8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Wait, you'd do that? Honestly, it's tight."
+          },
           "coach": "You turned a request into a two-way deal. Helping with the workload shows the new expectation is fair, not more pressure.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-close" },
-            { "goto": "guard-close" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-close"
+            },
+            {
+              "goto": "guard-close"
+            }
           ]
         }
       ]
     },
-
     "guard-support": {
       "moment": 7,
       "narration": "He glances at the door.",
@@ -685,34 +1000,52 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Let's see how it goes. We can revisit if it gets bad.",
-          "trust": 0, "clarity": -5,
-          "reaction": { "mood": "frustrated", "line": "It's already bad. That's kind of the point." },
-          "coach": "\"See how it goes\" is how Halden went. He told you the load is the issue, and waiting until it gets worse isn't support.",
+          "text": "Let's see how it goes for now. If it gets really bad, come and find me and we'll figure something out together, I promise.",
+          "trust": 0,
+          "clarity": -4,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "It's already bad. That's kind of the point."
+          },
+          "coach": "The promise was sincere, but \"see how it goes\" is how Halden went. He had told you the load was the issue, and waiting until it gets worse isn't support.",
           "next": "fog-close"
         },
         {
           "style": "blunt",
-          "text": "For now, yes. Everyone's stretched. You'll have to manage.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Then don't be surprised if something slips." },
-          "coach": "Holding firm without helping makes the deadline his problem alone. That's the setup that failed last time.",
+          "text": "For now, yes. Everyone's stretched until Priya's back, and I can't move work around every time it gets busy.",
+          "trust": -10,
+          "clarity": 5,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Then don't be surprised if something slips."
+          },
+          "coach": "It sounded like a reasonable limit, but holding firm without helping made the deadline his problem alone. That's the setup that failed last time.",
           "next": "guard-close"
         },
         {
           "style": "clear",
-          "text": "No. That part's on me. I'll ask Jo tomorrow about moving one of Priya's accounts to Dana until she's back, and we'll look at the Arden date together.",
-          "trust": 15, "clarity": 10,
-          "reaction": { "mood": "surprised", "line": "Really? Okay. That would actually help." },
+          "text": "No. I'll ask Jo about moving one of Priya's accounts to Dana until she's back.",
+          "trust": 8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Really? That would actually help."
+          },
           "coach": "You took concrete action on your side. Expectations land better when the other person can see you're changing something too.",
           "next": [
-            { "if": { "trustAtLeast": 40 }, "goto": "core-close" },
-            { "goto": "guard-close" }
+            {
+              "if": {
+                "trustAtLeast": 40
+              },
+              "goto": "core-close"
+            },
+            {
+              "goto": "guard-close"
+            }
           ]
         }
       ]
     },
-
     "core-support": {
       "moment": 7,
       "narration": "He nods, then hesitates.",
@@ -723,30 +1056,41 @@
         {
           "style": "vague",
           "text": "I hear you. Let's keep an eye on it and see how it shakes out.",
-          "trust": 0, "clarity": -5,
-          "reaction": { "mood": "neutral", "line": "Okay. Sure." },
-          "coach": "He just did what you asked: he raised a risk early. If raising it gets \"let's see\", he learns not to bother.",
+          "trust": 3,
+          "clarity": -4,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Okay. Sure."
+          },
+          "coach": "He did exactly what you asked: he raised a risk early. If raising it gets \"let's see\", he learns not to bother.",
           "next": "fog-close"
         },
         {
           "style": "blunt",
-          "text": "Everyone's carrying extra right now. I need you to find a way.",
-          "trust": -15, "clarity": 5,
-          "reaction": { "mood": "frustrated", "line": "I tell you I'm at the limit, and you say find a way?" },
-          "coach": "He used the new habit and got pushed back. That's the quickest way to teach him the old habit, staying quiet, was right.",
+          "text": "I hear you, but everyone's carrying extra until Priya's back, and I can't rebalance every account. I need you to find a way.",
+          "trust": -12,
+          "clarity": 4,
+          "reaction": {
+            "mood": "frustrated",
+            "line": "I tell you I'm at the limit, and you say find a way?"
+          },
+          "coach": "It acknowledged him and sounded realistic, but he had just used the new habit and got pushed back. That's the quickest way to teach him the old habit, staying quiet, was right.",
           "next": "guard-close"
         },
         {
           "style": "clear",
-          "text": "Thank you. That's exactly the kind of heads up I meant. Let's fix it now: I'll ask Jo to move one of Priya's accounts to Dana until she's back. Would that make Arden realistic?",
-          "trust": 15, "clarity": 10,
-          "reaction": { "mood": "relieved", "line": "Yeah. That would make a real difference." },
+          "text": "Thanks for flagging it. I'll ask Jo to move one of Priya's accounts to Dana. Would that make Arden realistic?",
+          "trust": 8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Yeah. That would make a real difference."
+          },
           "coach": "You rewarded the behavior the moment it happened, then acted on it. That's how a new habit sticks.",
           "next": "core-close"
         }
       ]
     },
-
     "fog-close": {
       "moment": 8,
       "narration": "He's at the door now, one hand on the frame.",
@@ -756,31 +1100,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Anytime. My door's always open.",
-          "trust": 0, "clarity": 0,
-          "reaction": { "mood": "relieved", "line": "Appreciate it. See you tomorrow." },
+          "text": "Anytime. Really, my door's always open, whatever you need. I'm glad we finally got to sit down properly.",
+          "trust": 3,
+          "clarity": 0,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Appreciate it. See you tomorrow."
+          },
           "coach": "A friendly close with no agreed next step. You'll both remember a nice chat, and nothing will change.",
           "next": "END"
         },
         {
           "style": "blunt",
           "text": "To be clear, I'll be watching Arden closely.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Yeah. Got it." },
-          "coach": "A parting warning is the last thing he'll remember. It undoes whatever goodwill the conversation built.",
+          "trust": -10,
+          "clarity": 4,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Yeah. Got it."
+          },
+          "coach": "A parting warning is the last thing he'll remember. It undid whatever goodwill the conversation had built.",
           "next": "END"
         },
         {
           "style": "clear",
-          "text": "Before you go, let me say back what we've agreed: you'll flag risks two days out, and I'll check in with you Monday about the Arden timeline. Does that sound right?",
-          "trust": 5, "clarity": 15,
-          "reaction": { "mood": "thoughtful", "line": "Yeah. Okay. That's fair." },
-          "coach": "Summarizing out loud turns a loose chat into an agreement. It's never too late to name the next step.",
+          "text": "Before you go: you'll flag risks two days out, and I'll check in Monday about Arden. Right?",
+          "trust": 4,
+          "clarity": 12,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Yeah. Okay. That's fair."
+          },
+          "coach": "Saying the agreement back out loud turned a loose chat into a plan. It's never too late to name the next step.",
           "next": "END"
         }
       ]
     },
-
     "guard-close": {
       "moment": 8,
       "narration": "He's already gathering his things.",
@@ -790,31 +1145,42 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Yeah. Sorry, I know that was a lot. Forget I said anything.",
-          "trust": 5, "clarity": -15,
-          "reaction": { "mood": "neutral", "line": "Sure." },
-          "coach": "Apologizing for the whole conversation takes back the feedback you gave. It also tells him the tension wasn't worth it.",
+          "text": "Yeah. Sorry, I know that was a lot. Forget I said anything, okay? I really didn't mean for it to come out like that.",
+          "trust": 4,
+          "clarity": -12,
+          "reaction": {
+            "mood": "neutral",
+            "line": "Sure."
+          },
+          "coach": "Apologizing for the whole conversation took back the feedback you gave. It also told him the tension wasn't worth it.",
           "next": "END"
         },
         {
           "style": "blunt",
           "text": "Yes. I expect better on Arden.",
-          "trust": -10, "clarity": 5,
-          "reaction": { "mood": "defensive", "line": "Noted." },
-          "coach": "Ending on a demand leaves him with pressure and no partner. He'll comply quietly, until he can't.",
+          "trust": -10,
+          "clarity": 4,
+          "reaction": {
+            "mood": "defensive",
+            "line": "Noted."
+          },
+          "coach": "Ending on a demand left him with pressure and no partner. He'll comply quietly, until he can't.",
           "next": "END"
         },
         {
           "style": "clear",
-          "text": "Almost. I know that was uncomfortable, and I could have started it better. What I need is a heads up two days out on any risk, and I'll sort out the workload with Jo. Can we check in Monday?",
-          "trust": 15, "clarity": 10,
-          "reaction": { "mood": "thoughtful", "line": "Okay. Monday. Thanks for that last part." },
-          "coach": "Owning your part, restating the request and offering a check-in is a strong repair, even at the end of a rough conversation.",
+          "text": "Almost. I could have started that better. Two days' notice on any risk, and I'll sort the workload with Jo. Check in Monday?",
+          "trust": 8,
+          "clarity": 8,
+          "reaction": {
+            "mood": "thoughtful",
+            "line": "Okay. Monday. Thanks for that first part."
+          },
+          "coach": "You owned your part, restated the request and offered a check-in. That's a strong repair, even at the end of a rough conversation.",
           "next": "END"
         }
       ]
     },
-
     "core-close": {
       "moment": 8,
       "narration": "The room feels lighter than it did 15 minutes ago.",
@@ -824,48 +1190,59 @@
       "choices": [
         {
           "style": "vague",
-          "text": "Good, glad we cleared the air. Let's keep the conversation going.",
-          "trust": 5, "clarity": -10,
-          "reaction": { "mood": "relieved", "line": "Definitely." },
+          "text": "Me too, honestly. I'm really glad we cleared the air. Let's keep the conversation going, and you know where I am if anything comes up.",
+          "trust": 3,
+          "clarity": -6,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Definitely."
+          },
           "coach": "A warm close, but \"keep the conversation going\" isn't a plan. Without a next step, good intentions fade by next week.",
           "next": "END"
         },
         {
           "style": "blunt",
           "text": "Good. Let's not have to do this again.",
-          "trust": -15, "clarity": 0,
-          "reaction": { "mood": "surprised", "line": "Right. Okay." },
-          "coach": "A threat dressed as a joke undercuts everything that went well. Last words carry extra weight.",
+          "trust": -12,
+          "clarity": 0,
+          "reaction": {
+            "mood": "surprised",
+            "line": "Right. Okay."
+          },
+          "coach": "A threat dressed as a joke undercut everything that went well. Last words carry extra weight.",
           "next": "END"
         },
         {
           "style": "clear",
-          "text": "Me too. So: you'll flag any risk two days out, I'll talk to Jo about Priya's accounts tomorrow, and we'll check in Monday on Arden. Thanks for being straight with me.",
-          "trust": 5, "clarity": 10,
-          "reaction": { "mood": "relieved", "line": "Deal. And thanks for asking instead of assuming." },
+          "text": "So: you flag risks two days out, I talk to Jo tomorrow, and we check in Monday on Arden. Thanks for being straight with me.",
+          "trust": 4,
+          "clarity": 10,
+          "reaction": {
+            "mood": "relieved",
+            "line": "Deal. And thanks for asking instead of assuming."
+          },
           "coach": "You closed with who does what by when, and thanked him for his honesty. That's a plan you can both hold each other to.",
           "next": "END"
         }
       ]
     }
   },
-
   "endings": {
     "plan": {
       "title": "A plan you both own",
       "mood": "relieved",
       "narration": "Marcus stands, tucks his laptop under his arm and stops at the door.",
       "line": "Monday, then. And if Arden starts looking tight, you'll hear from me by Wednesday.",
-      "epilogue": "Two weeks later, Arden ships a day early. On Tuesday, Marcus sent you a two-line message about a risk on another account. It turned out to be nothing. You thanked him anyway.",
-      "takeaway": "You named the issue early, made the impact specific, and paired one clear request with real help. Trust and clarity grew together."
+      "epilogue": "Two weeks later, Arden went out a day early. The week before, Marcus had sent you a two-line message about a risk on another account. It turned out to be nothing, and you thanked him anyway.",
+      "takeaway": "You named the issue early, made the impact specific and paired one clear request with real help. Trust and clarity grew together, even when the truth stung."
     },
     "stall": {
       "title": "A polite stall",
       "mood": "neutral",
       "narration": "Marcus nods, picks up his laptop and heads back to his desk.",
       "line": "Thanks. Good chat.",
-      "epilogue": "Two weeks later, Arden lands late on a Friday night, with no warning. Marcus seems fine. So does everyone else, until the client asks why.",
-      "takeaway": "The conversation felt okay, but okay isn't the same as a plan. Something was missing: a specific, shared next step, or enough trust for Marcus to commit to one."
+      "epilogue": "Two weeks later, Arden landed three days late, with no warning. Marcus seemed fine. So did everyone else, until the client asked why.",
+      "takeaway": "The conversation felt okay, but okay isn't a plan. Something was missing: a specific, shared next step, or enough trust for Marcus to commit to one."
     },
     "breakdown": {
       "title": "Marcus shuts down",
@@ -873,8 +1250,8 @@
       "leaves": true,
       "narration": "He picks up his laptop and leaves. The door closes quietly behind him.",
       "line": "I think we're done here. I've got work to finish.",
-      "epilogue": "Two weeks later, Arden arrives on time. Marcus answers your messages in single words, and he's asked Jo whether there's room for him on another team.",
-      "takeaway": "Each blunt line was defensible on its own. Together they told Marcus he was on trial. When trust drops this low, people protect themselves instead of solving the problem."
+      "epilogue": "Two weeks later, Arden arrived on time. Marcus answered your messages in single words, and he had asked Jo whether there was room for him on another team.",
+      "takeaway": "Each hard line may have been defensible on its own. Together, they told Marcus he was on trial. When trust drops this low, people protect themselves instead of solving the problem."
     }
   }
 }
