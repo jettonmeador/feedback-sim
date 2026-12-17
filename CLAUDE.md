@@ -77,3 +77,4 @@ The rules above are copied unchanged from the brand kit. Project notes:
 - Run `npm run story` after script changes and `npm test` before saying work is done.
 - `scripts/check.cjs` accepts http URLs here, because the page loads `story.json` with fetch. `npm run serve` first.
 - Reply buttons are `<button>`s, not radio inputs: picking a reply is an action that moves the conversation on, not an answer you check afterwards.
+- Standing instruction from the project owner: save each finished milestone to `main` without asking. GitHub Pages publishes from `main`, root folder.
