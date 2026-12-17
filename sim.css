@@ -390,7 +390,12 @@
   padding: var(--tl-space-5);
   border-top: var(--tl-border-hairline) solid var(--tl-border);
 }
-.sim-footer p { margin: 0; }
+.sim-footer p { margin: 0; color: var(--tl-text-muted); }
+.sim-footer__inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--tl-space-4);
+}
+.sim-footer__inner img { display: block; height: auto; }
 
 /* ---------- Replay, print and facilitator links ---------- */
 .sim-step__replay { margin-top: var(--tl-space-4); align-self: flex-start; }
