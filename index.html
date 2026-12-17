@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Halden conversation · Feedback practice · Tideline Learning Studio</title>
+  <meta name="description" content="Practice giving hard feedback to a respected senior colleague. A branching conversation for new team leads.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="sim.css">
+  <link rel="preload" href="story.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/room.png" as="image">
+</head>
+<body class="tl-base">
+  <a class="sim-skip" href="#main">Skip to the conversation</a>
+
+  <header class="tl-nav sim-nav">
+    <div class="tl-nav__inner">
+      <a class="tl-nav__brand" href="./"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio, start page" width="131" height="40"></a>
+      <span class="sim-nav__product">Feedback practice</span>
+      <div class="sim-nav__actions">
+        <button type="button" class="tl-btn tl-btn--sm tl-btn--secondary sim-sound" id="sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="sim-sound__wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span><span class="sim-sound__name">Room sound<span class="sr-only">,</span> </span><span class="sim-sound__state" id="sound-state">Off</span></span>
+        </button>
+        <button type="button" class="tl-btn tl-btn--sm tl-btn--quiet" id="restart" hidden>Start over</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="sim-shell" tabindex="-1">
+
+    <!-- ===== Playing area: shared by the intro, the conversation and the ending ===== -->
+    <div id="play" class="sim-play">
+      <div class="sim-status" id="status" hidden>
+        <h1 class="sr-only">The Halden conversation</h1>
+        <h2 class="sim-status__moment" id="moment" tabindex="-1">
+          <span class="tl-label sim-status__step" id="moment-step">Moment 1 of 8</span>
+          <span class="sim-status__name" id="moment-name">Opening</span>
+        </h2>
+        <div class="sim-meters" id="meters"></div>
+      </div>
+
+      <div class="sim-stage-wrap">
+        <div class="sim-stage" id="stage" role="img" aria-label="An empty meeting room.">
+          <img class="sim-stage__layer" id="room" src="assets/room.png" alt="" width="1600" height="900" decoding="async">
+          <!-- Marcus layers are added from story.json -->
+        </div>
+
+        <!-- Intro card -->
+        <div class="tl-card sim-card sim-card--intro" id="intro-card">
+          <span class="tl-label" id="intro-kicker">Feedback practice</span>
+          <h1 class="tl-h1" id="title">The Halden conversation</h1>
+          <p id="intro-summary">Loading the conversation.</p>
+        </div>
+
+        <!-- Dialogue card -->
+        <div class="tl-card sim-card" id="dialogue" hidden>
+          <p class="sim-card__narration" id="narration"></p>
+          <p class="tl-label sim-card__speaker" id="speaker">Marcus</p>
+          <p class="sim-card__line" id="line"></p>
+        </div>
+      </div>
+
+      <!-- Intro panel -->
+      <section class="sim-brief" id="intro" aria-labelledby="brief-h">
+        <div>
+          <h2 class="tl-h3" id="brief-h">Before you go in</h2>
+          <dl class="sim-brief__list" id="briefing"></dl>
+        </div>
+        <div class="sim-brief__side">
+          <div class="tl-callout tl-callout--tip">
+            <span class="tl-callout__title">Your goal</span>
+            <p id="goal"></p>
+          </div>
+          <div>
+            <h3 class="tl-h4">Watch two things</h3>
+            <dl class="sim-meter-key" id="meter-key"></dl>
+          </div>
+          <div>
+            <h3 class="tl-h4">How it works</h3>
+            <ol class="sim-howto">
+              <li>Marcus speaks. You choose 1 of 3 replies.</li>
+              <li>Every reply has trade-offs. Watch how he reacts.</li>
+              <li>There’s no timer. At the end, you’ll see a debrief of every choice.</li>
+            </ol>
+          </div>
+          <button type="button" class="tl-btn tl-btn--primary sim-start" id="start" disabled>Start the conversation</button>
+          <div class="tl-callout tl-callout--caution sim-error" id="load-error" role="alert" hidden>
+            <span class="tl-callout__title">Error</span>
+            <p>We couldn’t load the conversation script (story.json). If you opened this file straight from your computer, run it from a local web server instead. The README explains how.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conversation panel -->
+      <section class="sim-panel" id="panel" hidden aria-label="Your reply">
+        <div id="choose">
+          <h3 class="sim-prompt" id="prompt">How do you open?</h3>
+          <ul class="sim-replies" id="replies" aria-labelledby="prompt"></ul>
+        </div>
+        <div id="after" hidden>
+          <div class="sim-said">
+            <p class="tl-label sim-said__label">You said</p>
+            <p class="sim-said__text" id="said"></p>
+          </div>
+          <button type="button" class="tl-btn tl-btn--primary" id="continue">Continue</button>
+        </div>
+        <div id="ending" hidden>
+          <span class="tl-label">Ending</span>
+          <h3 class="tl-h2 sim-ending__title" id="ending-title"></h3>
+          <p class="tl-lead sim-ending__epilogue" id="ending-epilogue"></p>
+          <button type="button" class="tl-btn tl-btn--primary" id="to-debrief">See your debrief</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Debrief ===== -->
+    <section id="debrief" hidden aria-labelledby="debrief-title">
+      <div class="sim-debrief__head" id="debrief-head" tabindex="-1">
+        <span class="tl-label">Debrief</span>
+        <h1 class="tl-h1" id="debrief-title"></h1>
+        <p class="tl-lead" id="debrief-takeaway"></p>
+      </div>
+
+      <dl class="sim-stats" id="stats"></dl>
+
+      <section class="sim-section" aria-labelledby="chart-h">
+        <h2 class="tl-h3" id="chart-h">How the conversation moved</h2>
+        <div class="sim-chart" id="chart"></div>
+        <p class="sim-chart__summary" id="chart-summary"></p>
+        <button type="button" class="tl-btn tl-btn--sm tl-btn--secondary" id="table-toggle" aria-expanded="false" aria-controls="chart-table">Show table</button>
+        <div class="sim-table-wrap" id="chart-table" hidden></div>
+      </section>
+
+      <section class="sim-section" aria-labelledby="path-h">
+        <h2 class="tl-h3" id="path-h">Your path, reply by reply</h2>
+        <p class="tl-body">What each reply did to Trust and Clarity, with a coaching note. Where you didn’t pick the clear and caring reply, you’ll see it underneath.</p>
+        <ol class="sim-timeline" id="timeline"></ol>
+      </section>
+
+      <section class="sim-section" aria-labelledby="endings-h">
+        <h2 class="tl-h3" id="endings-h">Endings you’ve found</h2>
+        <ul class="sim-endings" id="endings"></ul>
+        <div class="tl-btn-group">
+          <button type="button" class="tl-btn tl-btn--primary" id="again">Play again</button>
+          <button type="button" class="tl-btn tl-btn--quiet" id="to-intro">Back to the briefing</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="sim-footer">
+    <p class="tl-small">Tideline Learning Studio · Build 5 · Feedback practice</p>
+  </footer>
+
+  <!-- Screen reader announcements: Marcus's lines and meter changes -->
+  <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
